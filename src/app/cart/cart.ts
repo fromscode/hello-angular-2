@@ -1,5 +1,6 @@
-import { Component, Signal } from '@angular/core';
+import { Component, computed, Signal } from '@angular/core';
 import { CartService } from '../cart-service';
+import CartItem from '../CartItem';
 
 @Component({
   selector: 'app-cart',
@@ -8,11 +9,12 @@ import { CartService } from '../cart-service';
   styleUrl: './cart.css',
 })
 export class Cart { 
-  items: Signal<string[]>;
+  items: Signal<CartItem[]>;
+
+  totalAmount = computed<number>(() => this.items().reduce((p, c) => p + c.price * c.purchaseQuantity, 0));
 
   constructor(public cartService: CartService){
     this.items = cartService.items;
   }
-
 
 }

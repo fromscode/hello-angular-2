@@ -3,6 +3,7 @@ import { CartService } from '../cart-service';
 import { ProductService } from '../product-service';
 import Product from '../../Product'
 import { Subscription } from 'rxjs';
+import CartItem from '../CartItem';
 
 @Component({
   selector: 'app-menu',
@@ -19,8 +20,8 @@ export class Menu implements OnInit, OnDestroy{
 
   constructor(private cartService: CartService, private productService: ProductService) {}
 
-  buyCofee() {
-    this.cartService.addItem('coffee')
+  addItem(item: CartItem) {
+    this.cartService.addItem(item);
   }
 
   ngOnInit(): void {

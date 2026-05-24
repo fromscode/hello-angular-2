@@ -6,9 +6,12 @@
 }
 @else {
     @for (product of products(); track $index) {
-        <div>{{product.name}}</div>
-        <div>{{product.price}}</div>
-        <div>{{product.quantity}}</div>
-        <div>{{product.stock}}</div>
+        <div>
+            <div>{{product.name}}</div>
+            <div>{{product.price}}</div>
+            <div>{{product.quantity}}</div>
+            <div>{{product.stock}}</div>
+            <button (click)="addItem({...product, purchaseQuantity: 1})" class="border cursor-pointer hover:bg-zinc-500">Add to Cart</button>
+        </div>
     }
 }

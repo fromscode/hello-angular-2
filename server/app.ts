@@ -1,7 +1,10 @@
 import express, { Request, Response } from 'express'
 import menuItems from './menuItems';
+import cors from 'cors'
 
 const app = express();
+
+app.use(cors())
 
 app.get('/', (req: Request, res: Response) => {
     res.send("Server is running");
