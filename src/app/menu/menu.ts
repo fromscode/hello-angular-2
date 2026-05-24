@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { CartService } from '../cart-service';
 
 @Component({
   selector: 'app-menu',
@@ -6,4 +7,10 @@ import { Component } from '@angular/core';
   templateUrl: './menu.html',
   styleUrl: './menu.css',
 })
-export class Menu {}
+export class Menu {
+  constructor(private cartService: CartService) {}
+
+  buyCofee() {
+    this.cartService.addItem('coffee')
+  }
+}
