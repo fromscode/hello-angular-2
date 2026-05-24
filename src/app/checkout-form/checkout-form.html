@@ -1,0 +1,10 @@
+<form [formGroup]="checkoutForm" (ngSubmit)="handleSubmit()">
+    <label for="name">Name: </label>
+    <input type="text" formControlName="name" id="name" name="name">
+    <br><br>
+
+    <label for="email">Email: </label>
+    <input type="email" formControlName="email" id="email" name="email">
+
+    <button type="submit" [disabled]="checkoutForm.invalid" class="border hover:opacity-55 cursor-pointer">Submit</button>
+</form>
