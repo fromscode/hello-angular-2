@@ -1,1 +1,14 @@
-<p>cart works!</p>
+<div>
+
+    @if (items().length) {
+        <ul>
+        @for (item of items(); track $index) {
+            <li>{{item}}</li>
+        }
+        </ul>
+    }
+    @else {
+        <div>Cart is empty!</div>
+    }
+
+</div>

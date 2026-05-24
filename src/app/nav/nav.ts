@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, Signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CartService } from '../cart-service';
 
 @Component({
   selector: 'app-nav',
@@ -7,4 +8,9 @@ import { RouterLink } from '@angular/router';
   templateUrl: './nav.html',
   styleUrl: './nav.css',
 })
-export class Nav {}
+export class Nav {
+  totalItems: Signal<number>;
+  constructor(private cartService: CartService) {
+    this.totalItems = cartService.totalItems;
+  }
+}
