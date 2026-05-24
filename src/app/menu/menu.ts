@@ -1,5 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal} from '@angular/core';
 import { CartService } from '../cart-service';
+import { ProductService } from '../product-service';
+import Product from '../../Product'
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-menu',
@@ -7,10 +10,32 @@ import { CartService } from '../cart-service';
   templateUrl: './menu.html',
   styleUrl: './menu.css',
 })
-export class Menu {
-  constructor(private cartService: CartService) {}
+export class Menu implements OnInit, OnDestroy{
+  products = signal<Product[]>([]);
+  subscription: Subscription | null = null;
+  loading = signal(false);
+  err = signal<any>(null);
+
+
+  constructor(private cartService: CartService, private productService: ProductService) {}
 
   buyCofee() {
     this.cartService.addItem('coffee')
+  }
+
+  ngOnInit(): void {
+    this.subscription = this.productService.getProducts().subscribe({
+      next: products => {
+        this.loading.set(false)
+        this.products.set(products)
+      },
+      error: (err) => {
+        this.err.set(err)
+      }
+    })
+  }
+
+  ngOnDestroy(): void {
+    this.subscription?.unsubscribe();
   }
 }

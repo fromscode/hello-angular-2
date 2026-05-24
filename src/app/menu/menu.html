@@ -1,1 +1,14 @@
-<p>menu works!</p>
+@if (loading()) {
+    <div>Loading ...</div>
+}
+@else if (err()) {
+    <div>Error: {{err().message}}</div>
+}
+@else {
+    @for (product of products(); track $index) {
+        <div>{{product.name}}</div>
+        <div>{{product.price}}</div>
+        <div>{{product.quantity}}</div>
+        <div>{{product.stock}}</div>
+    }
+}
